@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ignited Arrow | Faith & Worship</title>
+
+<style>
+:root {
+    --bg: #080808;
+    --card: #151515;
+    --gold: #d4af37;
+    --gold-light: #f5d76e;
+    --text: #ffffff;
+    --muted: #aaaaaa;
+}
+
+.light {
+    --bg: #f5f1e8;
+    --card: #ffffff;
+    --text: #171717;
+    --muted: #555555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    transition: 0.3s;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    border-bottom: 1px solid #292929;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+button {
+    background: var(--gold);
+    color: #000;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background:
+        radial-gradient(ellipse at center,
+        #33270c 0%, #100e09 35%, var(--bg) 75%);
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    color: var(--gold);
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.8;
+}
+
+.hero button {
+    margin-top: 30px;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    color: var(--gold);
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #302817;
+    border-radius: 12px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.card a {
+    display: inline-block;
+    color: var(--gold);
+    margin-top: 20px;
+    text-decoration: none;
+}
+
+.quote {
+    text-align: center;
+    background: var(--card);
+    padding: 60px 20px;
+}
+
+.quote h2 {
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.quote p {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.form-section {
+    max-width: 600px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0 20px;
+    background: var(--card);
+    border: 1px solid #44371e;
+    color: var(--text);
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+label {
+    color: var(--gold);
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    border-top: 1px solid #302817;
+    color: var(--muted);
+}
+
+footer span {
+    color: var(--gold);
+}
+
+.settings {
+    background: var(--card);
+    padding: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    margin: 20px 8%;
+    display: none;
+}
+
+.settings.show {
+    display: block;
+}
+
+.settings label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings input {
+    width: auto;
+    margin: 0;
+}
+
+#loginModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: #151515;
+    border: 1px solid var(--gold);
+    padding: 35px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-box h2 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.close {
+    float: right;
+    color: white;
+    cursor: pointer;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 25px;
+    background: none;
+    color: var(--gold);
+    padding: 5px;
+}
+
+@media(max-width: 850px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--bg);
+        flex-direction: column;
+        padding: 25px;
+        border-bottom: 1px solid var(--gold);
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+    section {
+        padding: 60px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ IGNITED ARROW</div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#devotional" onclick="closeMenu()">Devotional</a>
+        <a href="#prayers" onclick="closeMenu()">Prayers</a>
+        <a href="#bible" onclick="closeMenu()">Bible</a>
+        <a href="#ministry" onclick="closeMenu()">Ministry</a>
+        <a href="#worship" onclick="closeMenu()">Worship</a>
+        <a href="#settings" onclick="closeMenu()">Settings</a>
+        <button onclick="openLogin()">Login</button>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <h1>IGNITED ARROW</h1>
+
+    <p>
+        A generation awakened by faith,
+        ignited by God's presence,
+        and sent with purpose.
+    </p>
+
+    <p style="color:#d4af37;margin-top:20px">
+        Isaiah 6:8 — "Here am I. Send me!"
+    </p>
+
+    <button onclick="document.getElementById('devotional').scrollIntoView()">
+        BEGIN YOUR JOURNEY
+    </button>
+</div>
+
+<!-- DEVOTIONAL -->
+
+<section id="devotional">
+    <h2 class="section-title">Daily Devotional</h2>
+    <p class="section-subtitle">
+        Feed your spirit. Strengthen your faith. Walk with God.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🔥 Faith Over Fear</h3>
+            <p>
+                God calls us to trust Him even when the road ahead
+                is uncertain. Faith is choosing His promises over
+                our worries.
+            </p>
+            <a href="#bible">Read Isaiah 41:10 →</a>
+        </div>
+
+        <div class="card">
+            <h3>✦ Be Still</h3>
+            <p>
+                In the middle of life's noise, remember that God
+                is present. Rest in His peace and trust His timing.
+            </p>
+            <a href="#bible">Read Psalm 46:10 →</a>
+        </div>
+
+        <div class="card">
+            <h3>🕊 Walk in His Purpose</h3>
+            <p>
+                Every day is an opportunity to live with love,
+                humility, and obedience to the Lord.
+            </p>
+            <a href="#bible">Read Proverbs 3:5-6 →</a>
+        </div>
+    </div>
+</section>
+
+<!-- PRAYERS -->
+
+<section id="prayers">
+    <h2 class="section-title">Prayer Room</h2>
+    <p class="section-subtitle">
+        A place to seek God, surrender, and find peace.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🙏 Morning Prayer</h3>
+            <p>
+                Lord, thank You for this new day. Guide my steps,
+                renew my heart, and help me live according to Your
+                will. May everything I do bring glory to You. Amen.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌙 Evening Prayer</h3>
+            <p>
+                Father, thank You for carrying me through this day.
+                Give me peace, forgive my shortcomings, and help me
+                rest in Your presence. Amen.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🕊 Personal Prayer</h3>
+            <p>
+                Come before God with your own words.
+                He hears your prayers and welcomes your heart.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- BIBLE -->
+
+<section id="bible">
+    <h2 class="section-title">Read The Bible</h2>
+    <p class="section-subtitle">
+        Discover His Word and let the truth guide your life.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Psalm 119:105</h3>
+            <p>
+                "Thy word is a lamp unto my feet,
+                and a light unto my path."
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Matthew 5:16</h3>
+            <p>
+                "Let your light so shine before men,
+                that they may see your good works."
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Romans 12:2</h3>
+            <p>
+                Be transformed by the renewing of your mind
+                and seek God's perfect will.
+            </p>
+        </div>
+    </div>
+
+    <div style="text-align:center;margin-top:35px">
+        <a href="https://www.bible.com/"
+           target="_blank"
+           style="color:var(--gold)">
+            OPEN ONLINE BIBLE →
+        </a>
+    </div>
+</section>
+
+<!-- MINISTRY -->
+
+<section id="ministry">
+    <h2 class="section-title">Our Ministry</h2>
+    <p class="section-subtitle">
+        Serving God. Loving people. Reaching souls.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Evangelism</h3>
+            <p>
+                Share the Gospel, spread hope,
+                and introduce people to the love of Jesus.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Discipleship</h3>
+            <p>
+                Grow together in faith, learn God's Word,
+                and build a strong spiritual foundation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Community</h3>
+            <p>
+                Encourage one another, serve with love,
+                and build a community rooted in Christ.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- WORSHIP -->
+
+<section id="worship">
+    <h2 class="section-title">Worship & Praise</h2>
+    <p class="section-subtitle">
+        Let every heart be ignited by His presence.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Holy Forever</h3>
+            <p>
+                Worship the holiness and greatness of our eternal God.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Yeshua</h3>
+            <p>
+                Lift up the name of Jesus and surrender
+                your heart to His presence.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Set a Fire</h3>
+            <p>
+                Pray for a renewed passion for God
+                and a faith that continues to burn brightly.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings">
+    <h2 class="section-title">Settings</h2>
+    <p class="section-subtitle">Customize your experience.</p>
+
+    <div class="settings show">
+        <label>
+            <input type="checkbox" id="darkToggle" checked
+                   onchange="toggleDark()">
+            Dark Mode
+        </label>
+
+        <p style="color:var(--muted);margin-top:15px">
+            Ignited Arrow | Faith • Prayer • Worship
+        </p>
+    </div>
+</section>
+
+<!-- FEEDBACK -->
+
+<section id="feedback">
+    <h2 class="section-title">Feedback</h2>
+    <p class="section-subtitle">
+        Help us improve the Ignited Arrow experience.
+    </p>
+
+    <div class="form-section">
+        <form onsubmit="sendFeedback(event)">
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Your Feedback</label>
+            <textarea required
+            placeholder="Share your thoughts and suggestions..."></textarea>
+
+            <button type="submit">SEND FEEDBACK</button>
+        </form>
+    </div>
+</section>
+
+<!-- CONFESSION -->
+
+<section id="confession">
+    <h2 class="section-title">Confession & Reflection</h2>
+    <p class="section-subtitle">
+        A personal space for reflection, repentance, and prayer.
+    </p>
+
+    <div class="form-section">
+        <form onsubmit="sendConfession(event)">
+            <label>Your Reflection</label>
+            <textarea required
+            placeholder="Write your prayer, reflection, or something you want to surrender to God..."></textarea>
+
+            <button type="submit">SUBMIT REFLECTION</button>
+        </form>
+
+        <p style="color:var(--muted);margin-top:20px">
+            This demo does not store or securely transmit your entries.
+            Do not enter private or sensitive information.
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 <span>IGNITED ARROW</span></p>
+    <p style="margin-top:10px">
+        Ignited by Faith. Directed by His Purpose.
+    </p>
+</footer>
+
+<!-- LOGIN -->
+
+<div id="loginModal">
+    <div class="login-box">
+        <span class="close" onclick="closeLogin()">✕</span>
+
+        <h2>Welcome Back</h2>
+        <p style="color:#aaa;margin-bottom:20px">
+            Sign in to Ignited Arrow
+        </p>
+
+        <form onsubmit="login(event)">
+            <label>Email</label>
+            <input type="email" required placeholder="Your email">
+
+            <label>Password</label>
+            <input type="password" required placeholder="Your password">
+
+            <button type="submit">LOGIN</button>
+        </form>
+
+        <p style="color:#aaa;margin-top:15px;font-size:12px">
+            Demo login only. No real account authentication.
+        </p>
+    </div>
+</div>
+
+<script>
+function toggleDark() {
+    const toggle = document.getElementById("darkToggle");
+    document.body.classList.toggle("light", !toggle.checked);
+}
+
+function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("show");
+}
+
+function login(event) {
+    event.preventDefault();
+    alert("Welcome to Ignited Arrow! Demo login successful.");
+    closeLogin();
+}
+
+function sendFeedback(event) {
+    event.preventDefault();
+    alert("Thank you for your feedback!");
+    event.target.reset();
+}
+
+function sendConfession(event) {
+    event.preventDefault();
+    alert("Your reflection has been submitted in this demo.");
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
